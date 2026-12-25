@@ -1,5 +1,7 @@
 # bagua-grep
 
+![banner](assets/banner.png)
+
 
 **Grep the eight trigrams — in files, docs and xs frames.**
 
