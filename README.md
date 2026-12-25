@@ -16,8 +16,18 @@ Bagua-greppable search and guard validator across files and xs frames
 ## Quick start
 
 ```bash
-go test ./...
+go build -o bagua-grep .          # Go 1.23+, standard library only
+./bagua-grep legend               # the eight trigrams
+./bagua-grep scan docs/ README.md --recursive --only invalid
+./bagua-grep annotate --trigram li --rank 2 --holds   # [bagua:li:101:5:evidenced-policy:ground] byte=149
+./bagua-grep xs frames.ndjson     # bagua / meta.bagua objects in xs frames
+printf '%s\n' '[bagua:qian:111:7:full-triad-oracle:synthesize]' | ./bagua-grep validate
+go vet ./... && go test ./... -count=1
 ```
+
+Commands: `scan`, `validate`, `annotate`, `legend`, `xs`. Exit codes: 0 clean,
+1 invalid findings or guard violations, 2 usage or I/O error. Rules and details
+are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 See [`docs/`](docs/) for endpoints and architecture, [`SPEC.md`](SPEC.md) for the
 reviewed build spec, and the [live demo](https://shaoyanji.github.io/bagua-grep/).

@@ -43,6 +43,7 @@ footer { max-width:980px; margin:auto; padding:1.2rem; color:var(--dim); border-
 </header>
 <main>
 <h2>Try the recognizer</h2>
+<p class="tag">Simplified in-browser demo: it counts lines mentioning <code>bagua:&lt;name&gt;</code> or a glyph. The CLI also checks tag consistency, JSON frames and guard traces.</p>
 <textarea id="inp" rows="4">[bagua:li:101:5:evidenced-policy:ground] grounded diff abc123
 [bagua:kan:010:2:ontology-only:uncertainty] stale HEAD
 ☴ tension on scripts/task</textarea>
@@ -57,6 +58,6 @@ function run(){const s=document.getElementById('inp').value;let n=0,lines=[];for
 [bagua:kan:010:2:ontology-only:uncertainty]  # explicit gap; blocks act/synthesize
 [bagua:gen:001:1:epistemic-only:halt]        # stop; re-anchor to user intent</pre>
 </main>
-<footer>shaoyanji/bagua-grep · MIT · built with Kiro on the fleet MCP gateway · 🛠</footer>
+<footer>shaoyanji/bagua-grep · MIT · built with Kiro</footer>
 </body>
 </html>

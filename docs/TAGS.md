@@ -18,6 +18,10 @@ Grep examples:
     bagua-grep scan docs/ --pattern li
     rg '\[bagua:li:' .
     rg '☲' .
-    bagua-grep xs ~/.local/state/agent-turns/queue.jsonl
+    bagua-grep xs frames.ndjson
+    bagua-grep validate trace.log --strict
 
 Oracle byte: `code + evidence_rank*8 + pareto_parity*64 + holds*128`.
+
+    bagua-grep annotate --trigram li --rank 2 --holds   # byte=149
+    bagua-grep annotate --trigram li --byte 133          # derives parity/holds/rank from the byte
